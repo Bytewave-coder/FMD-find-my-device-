@@ -1,0 +1,4 @@
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.example.net.model.** { *; }
+-keep class com.example.data.** { *; }

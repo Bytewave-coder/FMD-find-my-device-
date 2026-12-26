@@ -1,0 +1,6 @@
+{
+  "name": "FMD",
+  "description": "Open-source, privacy-first Find My Device app with remote commands, multi-channel transport support, room-backed access control, and FMD Server v2 integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

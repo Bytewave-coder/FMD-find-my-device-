@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FMD Command Control Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Auth Gate (First-Run Setup or Sign In) -->
+  <main id="auth-screen" class="auth-shell hidden">
+    <section class="auth-card">
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true">FMD</div>
+        <div>
+          <h1>Command Control</h1>
+          <p class="muted">Self-hosted anti-theft dashboard</p>
+        </div>
+      </div>
+
+      <div id="setup-panel" class="hidden">
+        <h2>First-Run Admin Setup</h2>
+        <p class="muted small">Create your dashboard passcode (at least 6 characters). This locks setup once saved and generates a pairing token for your Android app.</p>
+        <form id="setup-form" autocomplete="off">
+          <label for="setup-passcode">Admin passcode</label>
+          <input id="setup-passcode" type="password" minlength="6" maxlength="128" required placeholder="Choose a strong passcode" />
+          <label for="setup-passcode-confirm">Confirm passcode</label>
+          <input id="setup-passcode-confirm" type="password" minlength="6" maxlength="128" required placeholder="Repeat passcode" />
+          <button type="submit" class="btn btn-primary full">Save Passcode &amp; Enter Dashboard</button>
+        </form>
+      </div>
+
+      <div id="login-panel" class="hidden">
+        <h2>Sign In</h2>
+        <p class="muted small">Enter your dashboard passcode to unlock device controls.</p>
+        <form id="login-form" autocomplete="off">
+          <label for="login-passcode">Admin passcode</label>
+          <input id="login-passcode" type="password" required placeholder="Enter passcode" />
+          <button type="submit" class="btn btn-primary full">Unlock Dashboard</button>
+        </form>
+      </div>
+
+      <p id="auth-error" class="error-text hidden" role="alert"></p>
+    </section>
+  </main>
+
+  <!-- Main Dashboard -->
+  <div id="dashboard-screen" class="hidden">
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-badge" aria-hidden="true">FMD</div>
+        <div>
+          <h1>Command Control</h1>
+          <p id="connection-subtitle" class="muted small">Waiting for device heartbeat...</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="online-pill" class="pill pill-offline">OFFLINE</span>
+        <button id="pairing-btn" type="button" class="btn btn-secondary">Device Pairing</button>
+        <button id="refresh-btn" type="button" class="btn btn-secondary">Refresh</button>
+        <button id="logout-btn" type="button" class="btn btn-ghost">Sign Out</button>
+      </div>
+    </header>
+
+    <!-- One-time Pairing Key Banner -->
+    <div id="new-key-banner" class="key-banner hidden" role="status">
+      <div>
+        <strong>New Device Pairing Token (shown once):</strong>
+        <code id="new-key-value"></code>
+        <p class="small">Paste this into your Android app under <strong>Settings → Custom Command Server</strong>.</p>
+      </div>
+      <div class="banner-actions">
+        <button id="copy-key-btn" type="button" class="btn btn-primary">Copy Token</button>
+        <button id="dismiss-key-btn" type="button" class="btn btn-ghost">Dismiss</button>
+      </div>
+    </div>
+
+    <main class="grid-layout">
+      <!-- Device Status & Quick Actions -->
+      <section class="card span-2">
+        <div class="card-head">
+          <h2>Remote Controls</h2>
+          <select id="device-select" aria-label="Target device">
+            <option value="all">All paired devices</option>
+          </select>
+        </div>
+
+        <div id="device-summary" class="status-grid">
+          <div class="stat-tile"><span class="stat-label">Device</span><strong id="stat-model">—</strong></div>
+          <div class="stat-tile"><span class="stat-label">Battery</span><strong id="stat-battery">—</strong></div>
+          <div class="stat-tile"><span class="stat-label">Stolen Mode</span><strong id="stat-stolen">—</strong></div>
+          <div class="stat-tile"><span class="stat-label">Last Seen</span><strong id="stat-lastseen">—</strong></div>
+        </div>
+
+        <div class="actions-grid">
+          <button type="button" class="action-btn btn-danger" data-cmd="lock">Lock Phone Now</button>
+          <button type="button" class="action-btn btn-danger" data-cmd="pitbull">Run Pitbull (All)</button>
+          <button type="button" class="action-btn btn-danger" data-cmd="stolen on">Activate Stolen Mode</button>
+          <button type="button" class="action-btn btn-primary" data-cmd="locate">Send Live Location</button>
+          <button type="button" class="action-btn btn-secondary" data-cmd="camera back">Back Camera Photo</button>
+          <button type="button" class="action-btn btn-secondary" data-cmd="camera front">Front Camera Photo</button>
+          <button type="button" class="action-btn btn-secondary" data-cmd="screenshot">Take Screenshot</button>
+          <button type="button" class="action-btn btn-secondary" data-cmd="ring">Ring Loud Alarm</button>
+          <button type="button" class="action-btn btn-secondary" data-cmd="flash">Flashlight</button>
+          <button type="button" class="action-btn btn-secondary" data-cmd="stats">Device Stats</button>
+        </div>
+
+        <form id="custom-cmd-form" class="command-bar" autocomplete="off">
+          <input id="custom-cmd-input" type="text" maxlength="300" placeholder="Type command e.g. pitbull, lock Please call owner, stolen off mypass, camera front" />
+          <button type="submit" class="btn btn-primary">Send Command</button>
+        </form>
+        <p id="action-toast" class="toast-text hidden" role="status"></p>
+      </section>
+
+      <!-- Live Location & Map -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Live Location</h2>
+          <a id="osm-link" class="link-btn hidden" target="_blank" rel="noopener noreferrer">Open Map</a>
+        </div>
+        <div id="map-container" class="map-box">
+          <p class="muted">No GPS fix received yet. Click <strong>Send Live Location</strong> or <strong>Run Pitbull</strong>.</p>
+        </div>
+        <div id="location-meta" class="meta-row muted small"></div>
+        <ul id="location-history" class="compact-list"></ul>
+      </section>
+
+      <!-- Command Queue & Replies -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Command Log</h2>
+          <span id="cmd-count" class="muted small">0 commands</span>
+        </div>
+        <ul id="command-list" class="log-list"></ul>
+      </section>
+
+      <!-- Captured Camera Images & Screenshots -->
+      <section class="card span-2">
+        <div class="card-head">
+          <h2>Captured Photos &amp; Screenshots</h2>
+          <span id="media-count" class="muted small">0 images</span>
+        </div>
+        <p class="muted small note-line">
+          Camera photos capture via Android Camera2 when CAMERA permission is granted. Non-rooted Android screenshots require enabling the optional FMD Screenshot Helper in Android Accessibility Settings.
+        </p>
+        <div id="media-gallery" class="gallery-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Image Modal -->
+  <div id="image-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Captured image preview">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="card-head">
+        <strong id="modal-title">Image Preview</strong>
+        <button id="modal-close-btn" type="button" class="btn btn-secondary">Close</button>
+      </div>
+      <img id="modal-img" alt="Captured device image" />
+      <p id="modal-caption" class="muted small"></p>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

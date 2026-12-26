@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FMD</string>
+    <string name="app_full_name">Find My Device</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="add">Add</string>
+    <string name="close">Close</string>
+    <string name="edit">Edit</string>
+    <string name="back">Back</string>
+    <string name="copy">Copy</string>
+    <string name="clear">Clear</string>
+    <string name="grant">Grant</string>
+    <string name="open_settings">Open settings</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_missing">Missing</string>
+    <string name="status_optional">Optional</string>
+    <string name="stop">Stop</string>
+    <string name="run">Run</string>
+    <string name="send">Send</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="enabled">Enabled</string>
+    <string name="disabled">Disabled</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_protect">Protect</string>
+    <string name="nav_commands">Commands</string>
+    <string name="nav_transports">Transports</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Top bar / Warnings -->
+    <string name="setup_warnings_title">Setup warnings</string>
+    <string name="setup_warnings_cd">Setup warnings</string>
+    <string name="setup_warnings_empty">Everything looks properly configured.</string>
+    <string name="setup_warnings_empty_desc">All essential permissions are granted and no connectivity issues were detected.</string>
+
+    <!-- Commands -->
+    <string name="cmd_section_test_title">Quick command runner</string>
+    <string name="cmd_command_placeholder">e.g. fmd help or fmd stolen</string>
+    <string name="cmd_missing_fmd_permissions">Cannot execute command \"%s\": You are not allowed to execute this command.</string>
+    <string name="cmd_missing_android_permissions">Cannot execute command \"%1$s\": Missing Android permission(s): %2$s.</string>
+    <string name="cmd_stolen_short">Activate anti-theft lockdown</string>
+    <string name="cmd_stolen_long">Locks the device, splashes the owner contact phone number, announces at max locked volume that the phone is stolen, enables GPS (if permitted), and streams live location to FMD Server until disarmed with your recovery password.</string>
+    <string name="cmd_locate_short">Locate the device</string>
+    <string name="cmd_locate_long">Locate the device using one or more location providers. GPS has the highest accuracy, but may take longer indoors. \"fused\" combines Wi-Fi, cell, and GPS. \"cell\" queries BeaconDB and OpenCelliD using nearby cell towers.</string>
+    <string name="cmd_ring_short">Make the device ring</string>
+    <string name="cmd_ring_long">Plays an alarm sound at high volume with vibration over the lock screen. Pass \"long\" for a 3-minute alarm or a duration in seconds.</string>
+    <string name="cmd_lock_short">Lock the device</string>
+    <string name="cmd_lock_long">Locks the device immediately (requires Device Admin) and displays an optional recovery message on screen.</string>
+    <string name="cmd_camera_short">Take a picture</string>
+    <string name="cmd_camera_long">Captures a picture with the front or back camera via Camera2 and uploads it to your self-hosted Command Control Dashboard.</string>
+    <string name="cmd_screenshot_short">Capture screenshot</string>
+    <string name="cmd_screenshot_long">Takes an on-demand screenshot and uploads it to your dashboard. On Android 11+, requires enabling the optional FMD Screenshot Helper in Accessibility Settings.</string>
+    <string name="cmd_pitbull_short">Full anti-theft report</string>
+    <string name="cmd_pitbull_long">Runs a combined report: sends live GPS location, captures a camera photo, attempts a screenshot (if enabled), and reports battery and lockdown status to your dashboard.</string>
+    <string name="cmd_flash_short">Flash the camera light</string>
+    <string name="cmd_flash_long">Flashes the device rear torch/flashlight to help locate it in dark surroundings.</string>
+    <string name="cmd_bluetooth_short">Toggle Bluetooth on and off</string>
+    <string name="cmd_bluetooth_long">Checks Bluetooth state or toggles the Bluetooth adapter where allowed by the Android OS version.</string>
+    <string name="cmd_bluetoothscan_short">Scan for Bluetooth devices</string>
+    <string name="cmd_bluetoothscan_long">Returns a list of paired and nearby Bluetooth devices visible to this phone.</string>
+    <string name="cmd_gps_short">Toggle Location Services</string>
+    <string name="cmd_gps_long">Checks or toggles Android Location Services. Toggling automatically requires WRITE_SECURE_SETTINGS permission.</string>
+    <string name="cmd_nodisturb_short">Toggle Do Not Disturb</string>
+    <string name="cmd_nodisturb_long">Turns Android Do Not Disturb mode on or off. Requires Do Not Disturb access permission.</string>
+    <string name="cmd_ringermode_short">Change the ringer mode</string>
+    <string name="cmd_ringermode_long">Switches between normal, vibrate, and silent modes. Note that silent mode enables Do Not Disturb on Android.</string>
+    <string name="cmd_stats_short">Get network statistics</string>
+    <string name="cmd_stats_long">Returns device IP addresses, battery level, charging state, and nearby Wi-Fi network scan results.</string>
+    <string name="cmd_delete_short">Factory-reset the device</string>
+    <string name="cmd_delete_long">Wipes all data from the device when enabled in General settings and authorized with the dedicated wipe password. Always test with \"dryrun\" first.</string>
+    <string name="cmd_help_short">Show command help</string>
+    <string name="cmd_help_long">Replies with the full list of available FMD commands and their usage syntax.</string>
+
+    <!-- Transports -->
+    <string name="transport_sms_title">SMS</string>
+    <string name="transport_sms_desc">Send commands to your device over SMS. Text \"%s help\" to receive a reply via SMS.</string>
+    <string name="transport_sms_auth">Only allowlisted phone numbers can send commands. Non-allowlisted numbers can authenticate with a password: \"%s mypassword help\", granting temporary access for 10 minutes.</string>
+    <string name="transport_sms_note">SMS requires SIM access and may incur carrier charges.</string>
+
+    <string name="transport_notif_title">Notification reply</string>
+    <string name="transport_notif_desc">Listen for commands in incoming messaging app notifications and reply using Android\'s inline reply action.</string>
+    <string name="transport_notif_auth">Requires a dedicated notification password on every message.</string>
+
+    <string name="transport_server_title">FMD Server</string>
+    <string name="transport_server_desc">Connect to a self-hosted or public FMD Server v2 instance to issue commands and view encrypted locations from a web interface.</string>
+    <string name="transport_server_auth">Protected by your account username, password, and key fingerprint.</string>
+    <string name="transport_server_note">Requires an active internet connection and optional UnifiedPush distributor for instant command wake-up.</string>
+
+    <string name="transport_inapp_title">In-app</string>
+    <string name="transport_inapp_desc">Execute commands locally inside FMD for safe testing and immediate feedback.</string>
+
+    <!-- Settings entries -->
+    <string name="settings_general">General</string>
+    <string name="settings_general_sub">Trigger keyword, ringtone, lock message, wipe guard</string>
+    <string name="settings_server">FMD Server</string>
+    <string name="settings_server_sub">Account, sync intervals, background location uploads</string>
+    <string name="settings_custom_server">Custom Command Server</string>
+    <string name="settings_custom_server_sub">Connect your self-hosted HTML/CSS/JS dashboard</string>
+    <string name="screenshot_service_label">FMD Screenshot Helper</string>
+    <string name="screenshot_service_desc">Optional helper used only to capture a screenshot when you trigger the screenshot or Pitbull command from your dashboard. Does not read screen text.</string>
+    <string name="settings_access">Access control</string>
+    <string name="settings_access_sub">Allowlist numbers, passwords, per-command permissions</string>
+    <string name="settings_cell">BeaconDB &amp; OpenCelliD</string>
+    <string name="settings_cell_sub">Cell tower geolocation lookup settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_sub">Theme mode and Material You dynamic colors</string>
+    <string name="settings_export">Export settings</string>
+    <string name="settings_export_sub">Save an encrypted JSON backup via SAF</string>
+    <string name="settings_import">Import settings</string>
+    <string name="settings_import_sub">Restore configuration from a backup file</string>
+    <string name="settings_logs">Logs</string>
+    <string name="settings_logs_sub">Inspect command activity and diagnostics</string>
+    <string name="settings_troubleshooting">Troubleshooting</string>
+    <string name="settings_troubleshooting_sub">Permission checks and command parser self-test</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_sub">Version 0.17.1 • GPLv3-or-later</string>
+
+    <!-- Access Control -->
+    <string name="access_tab_numbers">Numbers</string>
+    <string name="access_tab_sms_pw">SMS PW</string>
+    <string name="access_tab_notif_pw">Notif PW</string>
+    <string name="access_tab_server">Server</string>
+    <string name="allowlist_delete_title">Delete entry?</string>
+    <string name="allowlist_delete_message">This contact or password will immediately lose permission to execute FMD commands.</string>
+
+    <!-- About -->
+    <string name="about_description">Open-source, privacy-first alternative for locating, ringing, locking, and protecting your Android device via SMS, notification replies, or a self-hosted FMD Server.</string>
+    <string name="about_license">Licensed under GPLv3-or-later</string>
+</resources>
